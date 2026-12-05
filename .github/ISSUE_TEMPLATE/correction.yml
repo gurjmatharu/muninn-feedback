@@ -1,0 +1,27 @@
+name: Edition Correction
+description: Report a factual error, misattribution, or broken citation in a Muninn edition.
+labels: ["correction"]
+body:
+  - type: input
+    id: edition
+    attributes:
+      label: Edition date
+      description: Format YYYY-MM-DD (e.g., 2026-11-21)
+      placeholder: "2026-11-21"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL
+      description: Direct https:// link supporting the correction (no URL shorteners).
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs fixing?
+      description: Concise explanation of the error and suggested correction (max 4,000 chars).
+    validations:
+      required: true

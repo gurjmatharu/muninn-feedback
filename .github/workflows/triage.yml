@@ -1,0 +1,91 @@
+name: Deterministic Issue Guard
+
+on:
+  issues:
+    types: [opened]
+
+# Strict least privilege: issues write only; zero secrets; never pull_request_target.
+permissions:
+  issues: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate schema and enforce per-author rate limit
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const author = issue.user?.login ?? "";
+            const owner = context.repo.owner;
+
+            // Repo owner bypasses anti-spam gates.
+            if (author.toLowerCase() === owner.toLowerCase()) {
+              return;
+            }
+
+            const body = (issue.body ?? "").trim();
+            const labels = (issue.labels ?? []).map((l) => (typeof l === "string" ? l : l.name));
+            const MAX_BODY_CHARS = 4000;
+            const MIN_BODY_CHARS = 15;
+            const MAX_OPEN_PER_AUTHOR = 3;
+            const SHORTENER_RE = /\bhttps?:\/\/(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|rb\.gy)\//i;
+
+            async function reject(reason) {
+              await github.rest.issues.addLabels({
+                ...context.repo,
+                issue_number: issue.number,
+                labels: ["auto-closed"],
+              });
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: issue.number,
+                body: `Closed automatically: ${reason}\n\nPlease see the repository README for submission rules.`,
+              });
+              await github.rest.issues.update({
+                ...context.repo,
+                issue_number: issue.number,
+                state: "closed",
+                state_reason: "not_planned",
+              });
+            }
+
+            if (body.length < MIN_BODY_CHARS || body.length > MAX_BODY_CHARS) {
+              await reject(`Issue body must be between ${MIN_BODY_CHARS} and ${MAX_BODY_CHARS} characters.`);
+              return;
+            }
+
+            if (SHORTENER_RE.test(body)) {
+              await reject("URL shorteners are not allowed. Please link directly to the primary https:// source.");
+              return;
+            }
+
+            if (
+              (labels.includes("correction") || labels.includes("source")) &&
+              !/https:\/\//i.test(body)
+            ) {
+              await reject("Corrections and source suggestions require a direct https:// primary URL.");
+              return;
+            }
+
+            const openByAuthor = await github.rest.issues.listForRepo({
+              ...context.repo,
+              state: "open",
+              creator: author,
+              per_page: 10,
+            });
+            const openIssuesCount = openByAuthor.data.filter((i) => !i.pull_request).length;
+            if (openIssuesCount > MAX_OPEN_PER_AUTHOR) {
+              await reject(
+                `Each account may have at most ${MAX_OPEN_PER_AUTHOR} open issues at a time to prevent automated flooding.`,
+              );
+              return;
+            }
+
+            await github.rest.issues.addLabels({
+              ...context.repo,
+              issue_number: issue.number,
+              labels: ["needs-triage"],
+            });

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read Muninn
+    url: https://gurj.ai/muninn/
+    about: Browse editions via web, RSS, or Markdown.
+  - name: Report a Security Vulnerability Privately
+    url: https://github.com/gurjmatharu/muninn-feedback/security/advisories/new
+    about: Do not post security issues in public issues.

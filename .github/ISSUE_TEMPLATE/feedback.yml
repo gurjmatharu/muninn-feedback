@@ -1,0 +1,23 @@
+name: Signal & Format Feedback
+description: Share concise feedback on Muninn's signal quality, RSS feed, or Markdown output.
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Signal vs. noise
+        - Markdown / agentic format
+        - RSS feed
+        - Web reading experience
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Feedback
+      description: Keep it concise and concrete (max 4,000 chars).
+    validations:
+      required: true

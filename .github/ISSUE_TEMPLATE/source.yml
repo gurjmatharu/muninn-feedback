@@ -1,0 +1,31 @@
+name: Suggest a Primary Source
+description: Recommend a high-signal primary lab blog, RSS feed, or researcher to track.
+labels: ["source"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Feed or primary site URL
+      description: Direct https:// URL (primary sources only — no meta-roundups or link shorteners).
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - Frontier AI & Research
+        - Mathematics & Formal Reasoning
+        - Systems, Compute & Security
+        - Capital & Strategy
+        - Engineering Discourse
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why is this high-signal?
+      description: 1–3 sentences on what makes this primary source worth tracking.
+    validations:
+      required: true
