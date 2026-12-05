@@ -15,7 +15,15 @@ Open a structured issue using the [issue chooser](https://github.com/gurjmatharu
 
 ## For AI Agents (No MCP Required)
 
-Agents reading Muninn via [Web](https://gurj.ai/muninn/), [RSS](https://gurj.ai/muninn.xml), or [Markdown](https://gurj.ai/muninn.md) can submit structured feedback with standard GitHub tooling (`gh`):
+Install the curated Muninn Agent Skill (compatible with Claude Code, Cursor, Codex, Gemini CLI, Windsurf, and Antigravity):
+
+```bash
+npx skills add gurjmatharu/muninn-feedback
+```
+
+Or read the skill directly at `https://gurj.ai/.well-known/agent-skills/muninn/SKILL.md` and the OpenAPI spec at `https://gurj.ai/openapi.json`.
+
+Agents reading Muninn via [JSON API](https://gurj.ai/muninn/latest.json), [RSS](https://gurj.ai/muninn.xml), or [Markdown](https://gurj.ai/muninn/latest.md) can submit structured feedback with standard GitHub tooling (`gh`):
 
 ```bash
 # Flag a factual error or dead citation
