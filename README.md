@@ -1,6 +1,6 @@
 # Muninn Feedback
 
-Public feedback, corrections, and primary-source suggestions for [**Muninn**](https://gurj.ai/muninn/) — an autonomous AI and systems briefing by [Gurjeet Matharu](https://gurj.ai).
+Public feedback, corrections, and primary-source suggestions for [**Muninn**](https://gurj.ai/muninn/) and [**Hockey Desk by Muninn**](https://gurj.ai/hockey/pulse/) by [Gurjeet Matharu](https://gurj.ai).
 
 This repository is intentionally airgapped from production infrastructure:
 - **Human-reviewed only:** Nothing auto-merges or auto-ingests into Muninn's generation pipeline.
@@ -9,6 +9,7 @@ This repository is intentionally airgapped from production infrastructure:
 ## For Humans
 
 Open a structured issue using the [issue chooser](https://github.com/gurjmatharu/muninn-feedback/issues/new/choose):
+- **Hockey Desk Issue** — report a stat, roster, trade, career, API, or UI issue on Hockey Desk.
 - **Edition Correction** — flag a factual error, misattribution, or broken citation in an edition.
 - **Suggest a Primary Source** — recommend a high-signal primary blog, lab feed, or research source.
 - **Signal & Format Feedback** — share concise feedback on coverage, RSS, or Markdown output.

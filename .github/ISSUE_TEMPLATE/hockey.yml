@@ -1,0 +1,39 @@
+name: Hockey Desk Issue
+description: Report a stat, roster, trade, career, API, or UI issue on Hockey Desk by Muninn.
+labels: ["hockey"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Hockey Desk page or API URL
+      description: Direct link on gurj.ai (e.g., https://gurj.ai/hockey/pulse/van/player/8480012/)
+      placeholder: "https://gurj.ai/hockey/pulse/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Stat, roster, or trade accuracy
+        - Career history or franchise lineage
+        - UI, navigation, or Share Card visual bug
+        - API, CSV, or search issue
+        - Feature idea
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What looks wrong or could be better?
+      description: Concise description of the issue and expected value (max 4,000 chars).
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL (optional)
+      description: Direct https:// link (NHL.com, PWHL, MoneyPuck, etc.) if reporting a stat or roster error.
+      placeholder: "https://www.nhl.com/..."
+    validations:
+      required: false

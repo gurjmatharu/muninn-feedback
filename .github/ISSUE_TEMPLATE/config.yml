@@ -3,6 +3,9 @@ contact_links:
   - name: Read Muninn
     url: https://gurj.ai/muninn/
     about: Browse editions via web, RSS, or Markdown.
+  - name: Open Hockey Desk
+    url: https://gurj.ai/hockey/pulse/
+    about: NHL & PWHL team report cards, player profiles, explorer, and compare.
   - name: Report a Security Vulnerability Privately
     url: https://github.com/gurjmatharu/muninn-feedback/security/advisories/new
     about: Do not post security issues in public issues.
